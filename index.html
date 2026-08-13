@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MODULE 1 — Countries and Nationalities: Speaking Cards (Instrucciones en español)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #171313;
+    --red:        #F1414D;
+    --red-deep:   #D22A36;
+    --pink:       #F8B3B8;
+    --pink-soft:  #FDE6E8;
+    --white:      #FFFFFF;
+    --gray:       #8B7F81;
+    --r-lg: 26px;
+    --r-md: 16px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  html,body{ height:100%; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--white);
+    color:var(--ink);
+    min-height:100vh;
+    padding:36px 18px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  .bg-blob{ position:fixed; border-radius:50%; filter:blur(60px); z-index:0; opacity:0.7; }
+  .bg-blob.b1{ width:360px; height:360px; background:var(--pink-soft); top:-140px; right:-120px; }
+  .bg-blob.b2{ width:320px; height:320px; background:var(--pink-soft); bottom:-140px; left:-120px; }
+
+  .stage{ max-width:600px; margin:0 auto; position:relative; z-index:1; }
+
+  /* ---------- Persistent header ---------- */
+  .header-row{ display:flex; align-items:center; gap:10px; margin-bottom:26px; }
+  .m1-badge{
+    width:44px; height:44px; border-radius:12px;
+    background:var(--red); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:16px;
+    box-shadow:0 6px 12px -4px rgba(241,65,77,0.55);
+  }
+  .m1-label{ font-family:'Poppins',sans-serif; font-weight:800; font-size:16px; color:var(--ink); }
+  .m1-label span{ color:var(--red); }
+
+  .meta-row{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:18px; gap:10px; flex-wrap:wrap;
+  }
+  .q-count{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:13px;
+    letter-spacing:0.04em; color:var(--ink); text-transform:uppercase;
+  }
+  .dots{ display:flex; gap:5px; flex-wrap:wrap; max-width:180px; }
+  .dot{
+    width:9px; height:9px; border-radius:50%;
+    border:2px solid var(--pink);
+    background:transparent;
+    transition:background .25s ease, border-color .25s ease;
+  }
+  .dot.current{ background:var(--ink); border-color:var(--ink); }
+  .dot.done{ background:var(--red); border-color:var(--red); }
+
+  /* ---------- Screens ---------- */
+  .screen{ display:none; }
+  .screen.active{ display:block; animation:fadeUp .45s ease both; }
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(12px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* ---------- WELCOME ---------- */
+  .welcome{ text-align:center; padding:36px 18px 10px; }
+  .eyebrow-pill{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--ink); color:var(--white);
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12px;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:9px 18px; border-radius:999px; margin-bottom:26px;
+  }
+  h1.title{
+    position:relative; display:inline-block;
+    font-family:'Poppins',sans-serif; font-weight:900;
+    font-size:clamp(26px,6.5vw,40px); text-transform:uppercase;
+    color:var(--ink); letter-spacing:-0.01em; line-height:1.1;
+    margin-bottom:22px;
+  }
+  h1.title::after{
+    content:""; position:absolute; left:2%; right:2%; bottom:-8px;
+    height:12px; background:var(--red); border-radius:8px;
+  }
+  p.lead{ font-size:15px; font-weight:600; color:var(--ink); max-width:420px; margin:0 auto 8px; line-height:1.6; }
+  p.lead-sub{ font-size:13px; color:var(--gray); max-width:420px; margin:0 auto 30px; line-height:1.6; }
+
+  .mic-note{
+    display:inline-flex; align-items:flex-start; gap:10px; text-align:left;
+    background:var(--pink-soft); border:2px solid var(--pink); border-radius:14px;
+    padding:14px 16px; max-width:420px; margin:0 auto 34px;
+  }
+  .mic-note svg{ width:20px; height:20px; flex-shrink:0; margin-top:1px; color:var(--red); }
+  .mic-note p{ font-size:12.5px; color:var(--ink); line-height:1.6; }
+
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:15px;
+    border-radius:999px; padding:17px 32px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:focus-visible{ outline:3px solid var(--pink); outline-offset:3px; }
+  .btn-primary{
+    background:var(--red); color:var(--white); border:3px solid var(--ink);
+    box-shadow:4px 5px 0 var(--ink); width:100%; max-width:340px;
+  }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 7px 0 var(--ink); }
+  .btn-primary:active{ transform:translate(1px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-ghost{
+    background:var(--white); color:var(--ink); border:3px solid var(--ink);
+    box-shadow:3px 4px 0 rgba(23,19,19,0.18);
+  }
+  .btn-ghost:hover{ transform:translate(-2px,-2px); box-shadow:5px 6px 0 rgba(23,19,19,0.18); }
+  .btn-ghost:active{ transform:translate(1px,2px); box-shadow:1px 1px 0 rgba(23,19,19,0.18); }
+  .btn-ghost:disabled{ opacity:0.4; cursor:not-allowed; transform:none; box-shadow:3px 4px 0 rgba(23,19,19,0.18); }
+
+  /* ---------- ACTIVITY CARD ---------- */
+  .card{
+    background:var(--white); border:3px solid var(--ink); border-radius:var(--r-lg);
+    box-shadow:9px 10px 0 var(--red); padding:32px 28px; margin-bottom:20px;
+    text-align:center;
+  }
+  .card-label{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:14px;
+    letter-spacing:0.04em; text-transform:uppercase; color:var(--red); margin-bottom:20px;
+  }
+
+  .flag-frame{
+    width:170px; height:114px; margin:0 auto 20px;
+    border:3px solid var(--ink); border-radius:14px;
+    overflow:hidden;
+    box-shadow:4px 5px 0 var(--pink);
+    background:var(--pink-soft);
+  }
+  .flag-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  .prompt-box{
+    background:var(--pink-soft); border:2.5px solid var(--pink); border-radius:var(--r-md);
+    padding:18px; margin-bottom:24px;
+  }
+  .prompt-line{ font-family:'Poppins',sans-serif; font-weight:800; font-size:19px; color:var(--ink); line-height:1.5; }
+
+  .row-label{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:12px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--gray); margin-bottom:12px;
+  }
+
+  .action-circle-row{ display:flex; justify-content:center; gap:22px; margin-bottom:8px; }
+  .circle-btn{
+    width:70px; height:70px; border-radius:50%; flex-shrink:0;
+    border:3px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .circle-btn svg{ width:26px; height:26px; }
+  .circle-btn:focus-visible{ outline:3px solid var(--pink); outline-offset:3px; }
+  .circle-btn:disabled{ opacity:0.35; cursor:not-allowed; transform:none !important; }
+
+  .circle-btn.listen{ background:var(--red); color:var(--white); box-shadow:4px 5px 0 var(--pink); }
+  .circle-btn.listen:hover:not(:disabled){ transform:translate(-2px,-2px); box-shadow:6px 7px 0 var(--pink); }
+  .circle-btn.listen:active:not(:disabled){ transform:translate(1px,2px); box-shadow:2px 2px 0 var(--pink); }
+  .circle-btn.listen.playing{ animation:pulseSpeaker .6s ease; }
+
+  .circle-btn.record{ background:var(--white); color:var(--ink); box-shadow:4px 5px 0 rgba(23,19,19,0.18); }
+  .circle-btn.record:hover:not(:disabled){ transform:translate(-2px,-2px); box-shadow:6px 7px 0 rgba(23,19,19,0.18); }
+  .circle-btn.record:active:not(:disabled){ transform:translate(1px,2px); box-shadow:2px 2px 0 rgba(23,19,19,0.18); }
+  .circle-btn.record.recording{ background:var(--red); color:var(--white); border-color:var(--red-deep); animation:recPulse 1.1s ease infinite; }
+  @keyframes recPulse{
+    0%{ box-shadow:0 0 0 0 rgba(241,65,77,0.55); }
+    70%{ box-shadow:0 0 0 14px rgba(241,65,77,0); }
+    100%{ box-shadow:0 0 0 0 rgba(241,65,77,0); }
+  }
+
+  .circle-btn.replay{ background:var(--white); color:var(--red); box-shadow:4px 5px 0 var(--pink); border-color:var(--red); }
+  .circle-btn.replay:hover:not(:disabled){ transform:translate(-2px,-2px); box-shadow:6px 7px 0 var(--pink); }
+  .circle-btn.replay:active:not(:disabled){ transform:translate(1px,2px); box-shadow:2px 2px 0 var(--pink); }
+
+  @keyframes pulseSpeaker{ 0%{ transform:scale(1);} 40%{ transform:scale(1.08);} 100%{ transform:scale(1);} }
+
+  .labels-row{ display:flex; justify-content:center; gap:22px; margin-bottom:22px; }
+  .labels-row span{
+    width:70px; text-align:center; font-size:11px; font-weight:700; color:var(--gray);
+    text-transform:uppercase; letter-spacing:0.03em;
+  }
+
+  .status-toast{
+    display:none; align-items:center; gap:10px; justify-content:center;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:13.5px;
+    padding:12px 16px; border-radius:var(--r-md); margin-bottom:20px;
+    border:2px solid var(--pink); background:var(--pink-soft); color:var(--ink);
+  }
+  .status-toast.show{ display:flex; animation:popIn .3s cubic-bezier(.34,1.56,.64,1); }
+  .status-toast.error{ border-color:var(--red); background:var(--white); color:var(--red-deep); }
+  @keyframes popIn{ from{ opacity:0; transform:scale(.94) translateY(-4px);} to{ opacity:1; transform:scale(1) translateY(0);} }
+
+  .deck-controls{ display:flex; gap:12px; }
+  .deck-controls .btn{ flex:1; max-width:none; }
+
+  /* ---------- FINAL ---------- */
+  .final-card{ text-align:center; padding:48px 32px 40px; }
+  .trophy-wrap{
+    width:88px; height:88px; margin:0 auto 22px; background:var(--red); border-radius:22px;
+    border:3px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    font-size:38px; box-shadow:4px 5px 0 var(--pink); transform:rotate(-4deg);
+    animation:trophyPop .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes trophyPop{ 0%{ transform:scale(0) rotate(-24deg);} 100%{ transform:scale(1) rotate(-4deg);} }
+  h2.final-title{
+    font-family:'Poppins',sans-serif; font-weight:900; text-transform:uppercase;
+    font-size:26px; margin-bottom:10px;
+  }
+  p.final-sub{ color:var(--ink); font-size:15px; font-weight:600; margin-bottom:8px; }
+  p.final-sub strong{ color:var(--red); }
+  p.final-note{ color:var(--gray); font-size:13px; margin-bottom:30px; line-height:1.6; }
+  .final-btn-row{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .final-btn-row .btn{ width:100%; max-width:340px; }
+
+  @media (max-width:480px){
+    .card{ padding:26px 18px; }
+    .final-card{ padding:40px 20px 34px; }
+    .welcome{ padding:26px 10px 6px; }
+    .action-circle-row, .labels-row{ gap:16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blob b1" aria-hidden="true"></div>
+<div class="bg-blob b2" aria-hidden="true"></div>
+
+<div class="stage">
+
+  <div class="header-row">
+    <div class="m1-badge">M1</div>
+    <div class="m1-label">MODULE <span>1</span></div>
+  </div>
+
+  <!-- ============ WELCOME SCREEN ============ -->
+  <section class="screen active" id="screen-welcome">
+    <div class="welcome">
+      <div class="eyebrow-pill">✦ Actividad interactiva</div>
+      <h1 class="title">Countries &amp; Nationalities: Speaking Cards</h1>
+      <p class="lead">Mira la bandera, escucha el modelo y practica diciendo en voz alta: de dónde eres, tu nacionalidad y qué idioma hablas.</p>
+      <p class="lead-sub">10 tarjetas de países. Puedes barajar, avanzar y grabar tu voz para compararte con el modelo — práctica libre, sin puntaje.</p>
+
+      <div class="mic-note">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z" stroke="currentColor" stroke-width="2"/><path d="M19 10v1a7 7 0 01-14 0v-1M12 18v4M8 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <p>Tu navegador te pedirá permiso para usar el micrófono. Tu voz se graba solo en tu dispositivo — no se guarda ni se envía a ningún lado.</p>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start">
+        EMPEZAR ACTIVIDAD
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITY SCREEN ============ -->
+  <section class="screen" id="screen-activity">
+    <div class="meta-row">
+      <div class="q-count" id="q-count">CARTA 1 DE 10</div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Speaking Cards</div>
+
+      <div class="flag-frame">
+        <img id="flag-img" src="" alt="Bandera del país">
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-line">I'M FROM... / I'M... / I SPEAK...</div>
+      </div>
+
+      <div class="row-label">1. Modelo &nbsp;·&nbsp; 2. Tu grabación &nbsp;·&nbsp; 3. Escúchate</div>
+
+      <div class="action-circle-row">
+        <button class="circle-btn listen" id="btn-listen" aria-label="Escuchar el modelo">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="circle-btn record" id="btn-record" aria-label="Grabar mi voz">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg>
+        </button>
+        <button class="circle-btn replay" id="btn-replay" aria-label="Escuchar mi grabación" disabled>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="labels-row">
+        <span>Modelo</span>
+        <span id="record-label">Grabar</span>
+        <span>Escúchate</span>
+      </div>
+
+      <div class="status-toast" id="status-toast"></div>
+
+      <div class="deck-controls">
+        <button class="btn btn-ghost" id="btn-shuffle">🔀 Barajar</button>
+        <button class="btn btn-primary" id="btn-next">Siguiente carta →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SCREEN ============ -->
+  <section class="screen" id="screen-final">
+    <div class="card final-card">
+      <div class="trophy-wrap">🎉</div>
+      <h2 class="final-title">¡Buen trabajo!</h2>
+      <p class="final-sub">Practicaste las <strong>10</strong> tarjetas de países.</p>
+      <p class="final-note">Esta actividad es de práctica libre — no tiene puntaje. Puedes repetirla las veces que quieras para ganar fluidez.</p>
+
+      <div class="final-btn-row">
+        <button class="btn btn-primary" id="btn-retry">INTENTAR DE NUEVO</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+
+  // ---- Pick the most natural-sounding English voice available in this browser ----
+  let preferredVoice = null;
+  function pickNaturalVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    if(!voices.length) return null;
+    const score = v=>{
+      const n = (v.name || '').toLowerCase();
+      let s = 0;
+      if(v.lang === 'en-US') s += 3;
+      else if(v.lang && v.lang.startsWith('en')) s += 2;
+      if(n.includes('natural')) s += 6;
+      if(n.includes('neural')) s += 6;
+      if(n.includes('online')) s += 3;
+      if(n.includes('premium')) s += 3;
+      if(n.includes('google')) s += 3;
+      return s;
+    };
+    return voices.slice().sort((a,b)=>score(b)-score(a))[0] || null;
+  }
+  if('speechSynthesis' in window){
+    preferredVoice = pickNaturalVoice();
+    window.speechSynthesis.onvoiceschanged = ()=>{ preferredVoice = pickNaturalVoice(); };
+  }
+  function speak(text){
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1;
+    if(preferredVoice) u.voice = preferredVoice;
+    window.speechSynthesis.speak(u);
+  }
+
+  // ---- Original content: 10 country cards (real flags via flagcdn.com) ----
+  const CARDS = [
+    { code:"it", country:"Italy", nationality:"Italian", language:"Italian" },
+    { code:"au", country:"Australia", nationality:"Australian", language:"English" },
+    { code:"es", country:"Spain", nationality:"Spanish", language:"Spanish" },
+    { code:"br", country:"Brazil", nationality:"Brazilian", language:"Portuguese" },
+    { code:"jp", country:"Japan", nationality:"Japanese", language:"Japanese" },
+    { code:"mx", country:"Mexico", nationality:"Mexican", language:"Spanish" },
+    { code:"fr", country:"France", nationality:"French", language:"French" },
+    { code:"de", country:"Germany", nationality:"German", language:"German" },
+    { code:"cn", country:"China", nationality:"Chinese", language:"Chinese" },
+    { code:"eg", country:"Egypt", nationality:"Egyptian", language:"Arabic" }
+  ];
+
+  let deck = CARDS.slice();
+  let current = 0;
+  let practiced = new Set();
+
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let audioBlobUrl = null;
+  let micStream = null;
+  let isRecording = false;
+
+  const screens = {
+    welcome: document.getElementById('screen-welcome'),
+    activity: document.getElementById('screen-activity'),
+    final: document.getElementById('screen-final')
+  };
+
+  const qCount = document.getElementById('q-count');
+  const dotsEl = document.getElementById('dots');
+  const flagImg = document.getElementById('flag-img');
+  const btnListen = document.getElementById('btn-listen');
+  const btnRecord = document.getElementById('btn-record');
+  const btnReplay = document.getElementById('btn-replay');
+  const btnShuffle = document.getElementById('btn-shuffle');
+  const btnNext = document.getElementById('btn-next');
+  const btnStart = document.getElementById('btn-start');
+  const btnRetry = document.getElementById('btn-retry');
+  const recordLabel = document.getElementById('record-label');
+  const statusToast = document.getElementById('status-toast');
+
+  const playbackAudio = new Audio();
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+
+  function modelSentence(card){
+    return `I'm from ${card.country}. I'm ${card.nationality}. I speak ${card.language}.`;
+  }
+
+  function showStatus(msg, isError){
+    statusToast.textContent = msg;
+    statusToast.className = 'status-toast show' + (isError ? ' error' : '');
+  }
+  function clearStatus(){
+    statusToast.className = 'status-toast';
+    statusToast.textContent = '';
+  }
+
+  function buildDots(){
+    dotsEl.innerHTML = '';
+    deck.forEach(()=>{
+      const d = document.createElement('div');
+      d.className = 'dot';
+      dotsEl.appendChild(d);
+    });
+  }
+  function refreshDots(){
+    [...dotsEl.children].forEach((d,i)=>{
+      d.classList.remove('done','current');
+      if(practiced.has(i)) d.classList.add('done');
+      if(i === current) d.classList.add('current');
+    });
+  }
+
+  function resetRecordingState(){
+    audioChunks = [];
+    if(audioBlobUrl){ URL.revokeObjectURL(audioBlobUrl); audioBlobUrl = null; }
+    btnReplay.disabled = true;
+    recordLabel.textContent = 'Grabar';
+    btnRecord.classList.remove('recording');
+    clearStatus();
+  }
+
+  function renderCard(){
+    const card = deck[current];
+    flagImg.src = `https://flagcdn.com/w320/${card.code}.png`;
+    flagImg.alt = 'Bandera de ' + card.country;
+    qCount.textContent = `CARTA ${current+1} DE ${deck.length}`;
+    btnNext.textContent = current === deck.length - 1 ? 'Finalizar →' : 'Siguiente carta →';
+    refreshDots();
+    resetRecordingState();
+  }
+
+  btnListen.addEventListener('click', ()=>{
+    btnListen.classList.remove('playing');
+    void btnListen.offsetWidth;
+    btnListen.classList.add('playing');
+    speak(modelSentence(deck[current]));
+  });
+
+  async function startRecording(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+      showStatus('Tu navegador no permite grabar audio aquí. Prueba con Chrome, Edge o Safari actualizados.', true);
+      return;
+    }
+    try{
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch(err){
+      showStatus('No se pudo acceder al micrófono. Revisa los permisos del navegador e intenta de nuevo.', true);
+      return;
+    }
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(micStream);
+    mediaRecorder.addEventListener('dataavailable', (e)=>{ if(e.data && e.data.size > 0) audioChunks.push(e.data); });
+    mediaRecorder.addEventListener('stop', ()=>{
+      const blob = new Blob(audioChunks, { type: 'audio/webm' });
+      if(audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
+      audioBlobUrl = URL.createObjectURL(blob);
+      btnReplay.disabled = false;
+      practiced.add(current);
+      refreshDots();
+      showStatus('¡Grabación lista! Toca ▶ para escucharte.', false);
+      if(micStream){ micStream.getTracks().forEach(t=>t.stop()); micStream = null; }
+    });
+    mediaRecorder.start();
+    isRecording = true;
+    btnRecord.classList.add('recording');
+    recordLabel.textContent = 'Detener';
+    showStatus('Grabando… toca de nuevo para detener.', false);
+  }
+
+  function stopRecording(){
+    if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+    isRecording = false;
+    btnRecord.classList.remove('recording');
+  }
+
+  btnRecord.addEventListener('click', ()=>{
+    if(isRecording) stopRecording(); else startRecording();
+  });
+
+  btnReplay.addEventListener('click', ()=>{
+    if(!audioBlobUrl) return;
+    playbackAudio.src = audioBlobUrl;
+    playbackAudio.play().catch(()=> showStatus('No se pudo reproducir la grabación. Intenta grabar de nuevo.', true));
+  });
+
+  btnShuffle.addEventListener('click', ()=>{
+    deck = shuffle(deck);
+    current = 0;
+    buildDots();
+    renderCard();
+  });
+
+  btnNext.addEventListener('click', ()=>{
+    current++;
+    if(current < deck.length){
+      renderCard();
+    } else {
+      showFinal();
+    }
+  });
+
+  btnStart.addEventListener('click', ()=>{
+    screens.welcome.classList.remove('active');
+    screens.activity.classList.add('active');
+    deck = CARDS.slice();
+    current = 0;
+    practiced = new Set();
+    buildDots();
+    renderCard();
+  });
+
+  function showFinal(){
+    if(micStream){ micStream.getTracks().forEach(t=>t.stop()); micStream = null; }
+    screens.activity.classList.remove('active');
+    screens.final.classList.add('active');
+  }
+
+  btnRetry.addEventListener('click', ()=>{
+    deck = CARDS.slice();
+    current = 0;
+    practiced = new Set();
+    screens.final.classList.remove('active');
+    screens.activity.classList.add('active');
+    buildDots();
+    renderCard();
+  });
+
+})();
+</script>
+
+</body>
+</html>
